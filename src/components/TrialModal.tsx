@@ -43,6 +43,7 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
   const [errorMsg, setErrorMsg] = useState('');
   const [accountExists, setAccountExists] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [tempPass, setTempPass] = useState('');
 
   // Ao abrir, pré-seleciona o produto/variante do CTA que foi clicado
   useEffect(() => {
@@ -95,6 +96,9 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
           return;
         }
         throw new Error(data.error || 'Não foi possível concluir o cadastro. Tente novamente.');
+      }
+      if (data.tempPassword) {
+        setTempPass(data.tempPassword);
       }
       setSuccess(true);
     } catch (err) {
@@ -328,6 +332,15 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
             <p style={{ fontSize: '0.9rem', color: '#94A3B8', marginBottom: '20px' }}>
               Seus 14 dias de <strong style={{ color: '#fff' }}>{currentPlan.name}</strong> já estão valendo. Enviamos a senha provisória para o WhatsApp informado.
             </p>
+            {tempPass && (
+              <div style={{ background: 'rgba(0, 245, 212, 0.08)', border: '1px solid rgba(0, 245, 212, 0.3)', borderRadius: '8px', padding: '14px 18px', margin: '0 auto 20px', maxWidth: '340px', textAlign: 'left', fontSize: '0.85rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ color: '#94A3B8' }}>Senha Provisória:</span>
+                  <code style={{ background: 'rgba(0, 245, 212, 0.15)', color: '#00F5D4', padding: '2px 8px', borderRadius: '4px', fontWeight: 800, fontSize: '0.95rem' }}>{tempPass}</code>
+                </div>
+                <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '6px' }}>Altere sua senha no primeiro acesso ao painel.</div>
+              </div>
+            )}
             <a
               href={`${HUB_URL}/login?email=${encodeURIComponent(email)}&switch=true`}
               className="btn-primary-neon"
