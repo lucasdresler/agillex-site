@@ -137,7 +137,7 @@ export default function ProductNavigator({
   ];
 
   return (
-    <section id="produtos" style={{ padding: 'clamp(40px, 6vw, 70px) 24px', position: 'relative' }}>
+    <section id="produtos" style={{ padding: 'clamp(40px, 6vw, 70px) clamp(16px, 3vw, 24px)', position: 'relative' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* CABEÇALHO DA SEÇÃO */}
         <ScrollReveal direction="down" distance={40}>
@@ -145,7 +145,7 @@ export default function ProductNavigator({
             <div className="cyber-badge" style={{ marginBottom: '14px' }}>
               <span>Ecossistema Modular Integrado</span>
             </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
               Seis Motores Inteligentes.{' '}
               <span className="gradient-text-cyan">Uma Só Experiência.</span>
             </h2>
@@ -215,24 +215,18 @@ export default function ProductNavigator({
         {/* CONTAINER DINÂMICO DO PRODUTO ATIVO */}
         <ScrollReveal direction="zoom" distance={40} delay={180}>
           <div
-            className="glass-card shine-hover"
-            style={{
-              padding: '36px',
-              borderRadius: '24px',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-        >
+            className="glass-card shine-hover product-showcase-card"
+          >
           {/* ============================================================== */}
           {/* 1. ABA: AGILEX ATENDE                                         */}
           {/* ============================================================== */}
           {activeTab === 'atende' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#00F5D4', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <Bot size={18} /> Atendente Virtual Humanizado com IA 24/7
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Seus clientes atendidos em segundos.{' '}
                   <span className="gradient-text-cyan">Sem filas, 24 horas por dia.</span>
                 </h3>
@@ -373,12 +367,12 @@ export default function ProductNavigator({
           {/* 2. ABA: AGILLEX HUB (PLATAFORMA UNIFICADA & CRM KANBAN)         */}
           {/* ============================================================== */}
           {activeTab === 'hub' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1F6FFF', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <LayoutDashboard size={18} /> O Centro de Controle da sua Empresa
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Agillex Hub: Toda a jornada do cliente{' '}
                   <span className="gradient-text-blue">em um só lugar.</span>
                 </h3>
@@ -483,16 +477,16 @@ export default function ProductNavigator({
           {/* 3. ABA: AGILLEX AGENDA                                         */}
           {/* ============================================================== */}
           {activeTab === 'agenda' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#38BDF8', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <Calendar size={18} /> Agendamento Online Sincronizado
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Reduza até 85% das faltas.{' '}
                   <span className="gradient-text-blue">Sua recepção sem sobrecarga.</span>
                 </h3>
-                <p style={{ color: '#94A3B8', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px' }}>
+                <p style={{ color: '#94A3B8', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
                   Sua empresa ganha uma página pública moderna (`agenda.agillex.com.br/sua-empresa`) aberta 24 horas por dia. O cliente escolhe o profissional e o serviço em 3 passos. O sistema sincroniza na hora com o Google Calendar e dispara lembretes automáticos com confirmação em 1 clique no WhatsApp.
                 </p>
 
@@ -599,12 +593,12 @@ export default function ProductNavigator({
           {/* 4. ABA: AGILLEX COBRANÇA                                       */}
           {/* ============================================================== */}
           {activeTab === 'cobranca' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#10B981', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <CreditCard size={18} /> Régua de Cobrança com Taxa Fixa de R$ 1,99
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Elimine a inadimplência.{' '}
                   <span style={{ color: '#10B981' }}>Sem constrangimento manual.</span>
                 </h3>
@@ -690,12 +684,12 @@ export default function ProductNavigator({
           {/* 5. ABA: AGILLEX REPUTAÇÃO                                      */}
           {/* ============================================================== */}
           {activeTab === 'reputacao' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#F59E0B', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <Star size={18} /> Acelerador de Avaliações 5 Estrelas no Google
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Domine o Google Meu Negócio.{' '}
                   <span style={{ color: '#F59E0B' }}>Proteja sua reputação.</span>
                 </h3>
@@ -809,12 +803,12 @@ export default function ProductNavigator({
           {/* 6. ABA: AGILLEX GED                                            */}
           {/* ============================================================== */}
           {activeTab === 'ged' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center' }}>
+            <div className="product-tab-grid">
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#8B5CF6', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
                   <FileText size={18} /> Gestão Eletrônica de Documentos com OCR & IA
                 </div>
-                <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
                   Documentos organizados.{' '}
                   <span style={{ color: '#8B5CF6' }}>Nunca mais perca um prazo.</span>
                 </h3>

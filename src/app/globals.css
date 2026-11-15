@@ -283,3 +283,47 @@ body {
   animation: border-beam-rotate 8s linear infinite;
 }
 
+/* ==============================================================================
+   RESPONSIVIDADE PREMIUM — CARDS E GRIDS ADAPTATIVOS MOBILE (AGILLEX 2026)
+   ============================================================================== */
+
+.product-showcase-card {
+  padding: clamp(16px, 4vw, 36px);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.product-tab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 36px);
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .product-tab-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+.roi-card-container {
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 36px);
+  align-items: center;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+@media (min-width: 960px) {
+  .roi-card-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+

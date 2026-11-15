@@ -712,8 +712,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
             display: 'grid',
             gridTemplateColumns:
               currentPlans.length === 2
-                ? 'repeat(auto-fit, minmax(320px, 1fr))'
-                : 'repeat(auto-fit, minmax(300px, 1fr))',
+                ? 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))'
+                : 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
             gap: '24px',
             alignItems: 'stretch',
           }}

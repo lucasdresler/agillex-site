@@ -36,14 +36,14 @@ export default function RoiCalculator({ onOpenTrial }: RoiCalculatorProps) {
   };
 
   return (
-    <section id="calculadora" style={{ padding: 'clamp(40px, 6vw, 70px) 24px', position: 'relative' }}>
+    <section id="calculadora" style={{ padding: 'clamp(40px, 6vw, 70px) clamp(16px, 3vw, 24px)', position: 'relative' }}>
       <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
         <ScrollReveal direction="down" distance={40}>
           <div style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 40px)' }}>
             <div className="cyber-badge" style={{ marginBottom: '14px' }}>
               <span>Calculadora de Retorno sobre Investimento (ROI)</span>
             </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
               Quanto sua Empresa vai Ganhar com o{' '}
               <span className="gradient-text-cyan">Ecossistema Agillex?</span>
             </h2>
@@ -53,18 +53,7 @@ export default function RoiCalculator({ onOpenTrial }: RoiCalculatorProps) {
           </div>
         </ScrollReveal>
 
-        <div
-          className="glass-card"
-          style={{
-            padding: '36px',
-            borderRadius: '24px',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '36px',
-            alignItems: 'center',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="glass-card roi-card-container">
           {/* CONTROLES / SLIDERS (DESLIZA DA ESQUERDA) */}
           <ScrollReveal direction="left" distance={70}>
             <div>
@@ -148,15 +137,16 @@ export default function RoiCalculator({ onOpenTrial }: RoiCalculatorProps) {
                 backgroundColor: 'rgba(6, 11, 24, 0.85)',
                 border: '1px solid rgba(0, 245, 212, 0.35)',
                 borderRadius: '20px',
-                padding: '28px',
+                padding: 'clamp(18px, 4vw, 28px)',
                 boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7)',
+                maxWidth: '100%',
               }}
             >
               <div style={{ fontSize: '0.78rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em', marginBottom: '8px' }}>
                 Impacto Financeiro Estimado
               </div>
 
-              <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#00F5D4', letterSpacing: '-0.02em', marginBottom: '6px' }}>
+              <div style={{ fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', fontWeight: 900, color: '#00F5D4', letterSpacing: '-0.02em', marginBottom: '6px', lineHeight: 1.15, wordBreak: 'break-word' }}>
                 + {formatCurrency(annualTotalGain)}{' '}
                 <span style={{ fontSize: '1rem', color: '#fff', fontWeight: 600 }}>/ ano</span>
               </div>
