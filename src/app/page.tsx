@@ -27,8 +27,29 @@ export default function Home() {
   const validProducts = ['atende', 'hub', 'agenda', 'cobranca', 'reputacao', 'ged'] as const;
   type ProductTabId = (typeof validProducts)[number];
 
+  // Rola deterministicamente com offset exato para a seção de demonstração do produto
+  const scrollToProdutos = (behavior: ScrollBehavior = 'smooth') => {
+    if (typeof window === 'undefined') return;
+    const el = document.getElementById('produtos');
+    if (el) {
+      const navOffset = 90;
+      const elementRect = el.getBoundingClientRect();
+      const absoluteTop = window.pageYOffset + elementRect.top;
+      const targetScroll = Math.max(0, absoluteTop - navOffset);
+      window.scrollTo({
+        top: targetScroll,
+        behavior,
+      });
+    }
+  };
+
   // Sincronização inteligente com Hash (#hub, #atende, #agenda, etc.) e Query Params (?produto=hub)
   useEffect(() => {
+    // Impede que o navegador force o scroll para o topo durante a hidratação do Next.js
+    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     const handleUrlHashOrQuery = () => {
       if (typeof window === 'undefined') return;
 
@@ -44,12 +65,10 @@ export default function Home() {
 
       if (target) {
         setActiveProductTab(target);
-        setTimeout(() => {
-          const el = document.getElementById(target) || document.getElementById('produtos');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 120);
+        // Disparos progressivos para garantir posicionamento mesmo com carregamento de fontes/imagens da Hero
+        setTimeout(() => scrollToProdutos('smooth'), 80);
+        setTimeout(() => scrollToProdutos('smooth'), 300);
+        setTimeout(() => scrollToProdutos('smooth'), 650);
       }
     };
 
@@ -84,10 +103,7 @@ export default function Home() {
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `/#${productId}`);
     }
-    const el = document.getElementById(productId) || document.getElementById('produtos');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToProdutos('smooth');
   };
 
   return (

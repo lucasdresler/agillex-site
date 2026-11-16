@@ -34,6 +34,10 @@ export default function Navbar({ onOpenTrial, onSelectProduct }: NavbarProps) {
   const scrollToSection = (id: string) => {
     setProductsOpen(false);
     setMobileMenuOpen(false);
+    if (['atende', 'hub', 'agenda', 'cobranca', 'reputacao', 'ged'].includes(id) && onSelectProduct) {
+      onSelectProduct(id as any);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });

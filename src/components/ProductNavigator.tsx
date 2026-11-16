@@ -137,15 +137,7 @@ export default function ProductNavigator({
   ];
 
   return (
-    <section id="produtos" style={{ padding: 'clamp(40px, 6vw, 70px) clamp(16px, 3vw, 24px)', position: 'relative' }}>
-      {/* Âncoras invisíveis com offset para scroll nativo direto de cada produto */}
-      <span id="hub" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-      <span id="atende" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-      <span id="agenda" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-      <span id="cobranca" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-      <span id="reputacao" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-      <span id="ged" style={{ position: 'absolute', top: '-110px', left: 0 }} />
-
+    <section id="produtos" style={{ padding: 'clamp(40px, 6vw, 70px) clamp(16px, 3vw, 24px)', position: 'relative', scrollMarginTop: '90px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* CABEÇALHO DA SEÇÃO */}
         <ScrollReveal direction="down" distance={40}>
