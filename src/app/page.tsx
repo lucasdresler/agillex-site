@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ProductsOverviewTable from '@/components/ProductsOverviewTable';
@@ -23,6 +23,40 @@ export default function Home() {
   >('agenda');
 
   const [trialSelection, setTrialSelection] = useState<{ product?: TrialProductId; plan?: string }>({});
+
+  const validProducts = ['atende', 'hub', 'agenda', 'cobranca', 'reputacao', 'ged'] as const;
+  type ProductTabId = (typeof validProducts)[number];
+
+  // Sincronização inteligente com Hash (#hub, #atende, #agenda, etc.) e Query Params (?produto=hub)
+  useEffect(() => {
+    const handleUrlHashOrQuery = () => {
+      if (typeof window === 'undefined') return;
+
+      const rawHash = window.location.hash.replace('#', '').toLowerCase().trim();
+      const params = new URLSearchParams(window.location.search);
+      const queryProduct = (params.get('produto') || params.get('product') || params.get('modulo'))?.toLowerCase().trim();
+
+      const target = (validProducts.includes(queryProduct as ProductTabId)
+        ? queryProduct
+        : validProducts.includes(rawHash as ProductTabId)
+        ? rawHash
+        : null) as ProductTabId | null;
+
+      if (target) {
+        setActiveProductTab(target);
+        setTimeout(() => {
+          const el = document.getElementById(target) || document.getElementById('produtos');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 120);
+      }
+    };
+
+    handleUrlHashOrQuery();
+    window.addEventListener('hashchange', handleUrlHashOrQuery);
+    return () => window.removeEventListener('hashchange', handleUrlHashOrQuery);
+  }, []);
 
   // Abre o cadastro de teste grátis, opcionalmente já com produto/plano escolhidos
   const handleOpenTrial = (product?: TrialProductId, plan?: string) => {
@@ -47,7 +81,10 @@ export default function Home() {
     productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'
   ) => {
     setActiveProductTab(productId);
-    const el = document.getElementById('produtos');
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `/#${productId}`);
+    }
+    const el = document.getElementById(productId) || document.getElementById('produtos');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -55,7 +92,7 @@ export default function Home() {
 
   return (
     <main style={{ minHeight: '100vh', backgroundColor: '#060B18', color: '#fff', position: 'relative' }}>
-      <Navbar onOpenTrial={handleOpenGenericTrial} />
+      <Navbar onOpenTrial={handleOpenGenericTrial} onSelectProduct={handleSelectProduct} />
       <Hero onOpenTrial={handleOpenGenericTrial} onExploreProducts={handleExploreProducts} />
       <ProductsOverviewTable
         onSelectProduct={handleSelectProduct}
@@ -73,7 +110,7 @@ export default function Home() {
       <RoiCalculator onOpenTrial={handleOpenGenericTrial} />
       <PricingSection onOpenTrial={handleOpenTrial} />
       <FaqSection />
-      <Footer />
+      <Footer onSelectProduct={handleSelectProduct} />
       <BackToTop />
       <FloatingWhatsApp />
       <CookieConsent />

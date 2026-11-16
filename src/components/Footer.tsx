@@ -4,7 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { Bot, ExternalLink } from 'lucide-react';
 
-export default function Footer() {
+interface FooterProps {
+  onSelectProduct?: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+}
+
+export default function Footer({ onSelectProduct }: FooterProps = {}) {
   return (
     <footer
       style={{
@@ -82,12 +86,96 @@ export default function Footer() {
               Família Agillex
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agillex Hub (Painel SaaS)</a></li>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agilex Atende (WhatsApp IA)</a></li>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agillex Agenda (Google Calendar)</a></li>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agillex Cobrança (Pix R$ 1,99)</a></li>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agillex Reputação (Google 5★)</a></li>
-              <li><a href="/#produtos" className="footer-link" style={{ color: '#94A3B8', textDecoration: 'none' }}>Agillex GED (Documentos com IA)</a></li>
+              <li>
+                <a
+                  href="/#hub"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('hub');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex Hub (Painel SaaS)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#atende"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('atende');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agilex Atende (WhatsApp IA)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#agenda"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('agenda');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex Agenda (Google Calendar)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#cobranca"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('cobranca');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex Cobrança (Pix R$ 1,99)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#reputacao"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('reputacao');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex Reputação (Google 5★)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#ged"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('ged');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex GED (Documentos com IA)
+                </a>
+              </li>
             </ul>
           </div>
 

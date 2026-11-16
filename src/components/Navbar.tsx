@@ -6,9 +6,10 @@ import { Bot, ChevronDown, Sparkles, ArrowRight, Menu, X, ShieldCheck } from 'lu
 
 interface NavbarProps {
   onOpenTrial: () => void;
+  onSelectProduct?: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
 }
 
-export default function Navbar({ onOpenTrial }: NavbarProps) {
+export default function Navbar({ onOpenTrial, onSelectProduct }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -187,7 +188,14 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
                 {products.map((p) => (
                   <button
                     key={p.id}
-                    onClick={() => scrollToSection('produtos')}
+                    onClick={() => {
+                      if (onSelectProduct) {
+                        onSelectProduct(p.id as any);
+                      } else {
+                        scrollToSection(p.id);
+                      }
+                      setProductsOpen(false);
+                    }}
                     style={{
                       width: '100%',
                       display: 'flex',
@@ -311,7 +319,14 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
           {products.map((p) => (
             <button
               key={p.id}
-              onClick={() => scrollToSection('produtos')}
+              onClick={() => {
+                if (onSelectProduct) {
+                  onSelectProduct(p.id as any);
+                } else {
+                  scrollToSection(p.id);
+                }
+                setMobileMenuOpen(false);
+              }}
               style={{
                 background: 'none',
                 border: 'none',
