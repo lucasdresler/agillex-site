@@ -163,109 +163,127 @@ export default function ProductsOverviewTable({
   return (
     <section
       id="tabela-produtos"
+      className="site-section-light"
       style={{
-        padding: 'clamp(40px, 6vw, 70px) 24px',
+        padding: 'clamp(50px, 7vw, 90px) 24px',
         position: 'relative',
-        backgroundColor: 'rgba(6, 11, 24, 0.8)',
+        backgroundColor: '#FFFFFF',
+        color: '#0A1F44',
       }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* CABEÇALHO DA SEÇÃO (DESCENDO SUAVEMENTE) */}
         <ScrollReveal direction="down" distance={40}>
-          <div style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 40px)' }}>
-            <div className="cyber-badge" style={{ marginBottom: '16px' }}>
-              <Sparkles size={14} color="#00F5D4" />
+          <div style={{ textAlign: 'center', marginBottom: 'clamp(28px, 4vw, 50px)' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                backgroundColor: '#EFF6FF',
+                border: '1px solid #BFDBFE',
+                color: '#1D4ED8',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                marginBottom: '16px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+              }}
+            >
+              <Sparkles size={14} color="#1D4ED8" />
               <span>Ecossistema Modular • 6 Soluções Independentes ou 100% Integradas</span>
             </div>
 
             <h2
               style={{
-                fontSize: 'clamp(2rem, 3.8vw, 3.2rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.02em',
+                fontSize: 'clamp(2.1rem, 4vw, 3.4rem)',
+                fontWeight: 900,
+                letterSpacing: '-0.03em',
                 marginBottom: '16px',
+                color: '#0A1F44',
               }}
             >
               Conheça os 6 Produtos da{' '}
-              <span className="gradient-text-glow">Família Agillex.</span>
+              <span style={{ color: '#1F6FFF' }}>Família Agillex.</span>
             </h2>
 
             <p
               style={{
-                color: '#94A3B8',
-                fontSize: '1.08rem',
-                maxWidth: '820px',
+                color: '#4A5568',
+                fontSize: '1.1rem',
+                maxWidth: '840px',
                 margin: '0 auto 24px',
                 lineHeight: 1.6,
               }}
             >
               Não force sua empresa a pagar por ferramentas que você não vai usar. Na Agillex,{' '}
-              <strong style={{ color: '#00F5D4' }}>cada produto funciona de forma independente</strong>{' '}
+              <strong style={{ color: '#0A1F44' }}>cada produto funciona de forma independente</strong>{' '}
               com contratação avulsa (a partir de R$ 49,90/mês) — ou você pode unificar tudo com economia máxima no{' '}
-              <strong style={{ color: '#38BDF8' }}>Combo Agillex Hub</strong>.
+              <strong style={{ color: '#1F6FFF' }}>Combo Agillex Hub</strong>.
             </p>
 
             <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '12px',
-                backgroundColor: 'rgba(0, 245, 212, 0.08)',
-                border: '1px solid rgba(0, 245, 212, 0.25)',
+                gap: '10px',
+                backgroundColor: '#F4F6FA',
+                border: '1px solid #DDE3EE',
                 borderRadius: '999px',
                 padding: '8px 20px',
                 fontSize: '0.85rem',
-                color: '#00F5D4',
+                color: '#0A1F44',
                 fontWeight: 600,
               }}
             >
-              <Zap size={16} />
+              <Zap size={16} color="#1F6FFF" />
               <span>Escolha um produto abaixo para testar o simulador interativo em tempo real</span>
             </div>
           </div>
         </ScrollReveal>
 
-        {/* TABELA COMPARATIVA DESKTOP (SUBINDO SUAVEMENTE COM EFEITO DE VIDRO) */}
+        {/* TABELA COMPARATIVA DESKTOP (SUBINDO SUAVEMENTE) */}
         <ScrollReveal direction="up" distance={50} delay={150}>
           <div
             className="desktop-table-container"
             style={{
               overflowX: 'auto',
-              borderRadius: '24px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              backgroundColor: 'rgba(15, 23, 42, 0.55)',
-              backdropFilter: 'blur(16px)',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)',
-              padding: '20px 40px',
+              borderRadius: '20px',
+              border: '1px solid #DDE3EE',
+              backgroundColor: '#FFFFFF',
+              boxShadow: '0 10px 30px rgba(10, 31, 68, 0.08)',
+              padding: '20px 36px',
             }}
           >
             <table
               style={{
                 width: '100%',
                 borderCollapse: 'separate',
-                borderSpacing: '0 14px',
+                borderSpacing: '0 12px',
                 textAlign: 'left',
                 fontSize: '0.9rem',
               }}
             >
               <thead>
                 <tr>
-                  <th style={{ padding: '16px 20px', color: '#94A3B8', fontWeight: 700, width: '240px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 20px', color: '#64748B', fontWeight: 700, width: '240px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Produto & Categoria
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#94A3B8', fontWeight: 700, minWidth: '220px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '220px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     O Que Resolve
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#94A3B8', fontWeight: 700, minWidth: '250px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '250px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Recursos em Destaque
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#94A3B8', fontWeight: 700, minWidth: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Para Quem É
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#94A3B8', fontWeight: 700, width: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, width: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Contratação
                   </th>
-                  <th style={{ padding: '16px 20px', color: '#94A3B8', fontWeight: 700, width: '160px', textAlign: 'center', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 20px', color: '#64748B', fontWeight: 700, width: '160px', textAlign: 'center', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Simulador
                   </th>
                 </tr>
@@ -569,47 +587,46 @@ export default function ProductsOverviewTable({
             cursor: pointer;
           }
           .product-table-row td {
-            background-color: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: #FFFFFF;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, padding 0.25s ease;
           }
           .product-table-row td:first-child {
-            border-left: 2px solid rgba(255, 255, 255, 0.06);
-            border-top-left-radius: 14px;
-            border-bottom-left-radius: 14px;
+            border-left: 3px solid #E2E8F0;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
           }
           .product-table-row td:last-child {
-            border-right: 2px solid rgba(255, 255, 255, 0.06);
-            border-top-right-radius: 14px;
-            border-bottom-right-radius: 14px;
+            border-right: 1px solid #E2E8F0;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
           }
           .product-table-row:hover {
-            transform: scale(1.1);
+            transform: translateY(-2px);
             position: relative;
             z-index: 40;
           }
           .product-table-row:hover td {
-            background-color: rgba(18, 30, 58, 0.98) !important;
-            border-color: rgba(0, 245, 212, 0.5) !important;
-            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 245, 212, 0.25);
+            background-color: #F8FAFC !important;
+            border-color: #1F6FFF !important;
+            box-shadow: 0 10px 25px rgba(31, 111, 255, 0.08);
           }
           .product-table-row:hover td:first-child {
-            border-left: 4px solid #00F5D4 !important;
+            border-left: 4px solid #1F6FFF !important;
           }
           .product-table-row:hover .row-text-dim {
-            color: #F8FAFC !important;
+            color: #0A1F44 !important;
           }
           .product-table-row:hover .row-icon-box {
-            transform: scale(1.1);
-            filter: drop-shadow(0 0 10px rgba(0, 245, 212, 0.5));
+            transform: scale(1.08);
           }
           .product-table-row:hover .row-action-btn {
-            background: #00F5D4 !important;
-            color: #050B14 !important;
-            border-color: #00F5D4 !important;
-            box-shadow: 0 0 18px rgba(0, 245, 212, 0.6) !important;
-            font-weight: 800 !important;
+            background: #1F6FFF !important;
+            color: #FFFFFF !important;
+            border-color: #1F6FFF !important;
+            box-shadow: 0 4px 14px rgba(31, 111, 255, 0.3) !important;
+            font-weight: 700 !important;
           }
         }
 

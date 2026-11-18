@@ -1,6 +1,9 @@
 :root {
-  --bg-primary: #060B18;
-  --bg-secondary: #0A1128;
+  --bg-primary: #0A1F44;          /* Azul-marinho profundo institucional AllLogic */
+  --bg-secondary: #061530;        /* Tom escuro de fechamento/navbar */
+  --bg-surface: #F4F6FA;          /* Seção suave intermediária */
+  --bg-light: #FFFFFF;            /* Seção clara pura */
+
   --bg-card: rgba(13, 23, 50, 0.7);
   --bg-card-hover: rgba(20, 36, 76, 0.85);
   --border-glow: rgba(0, 245, 212, 0.25);
@@ -183,6 +186,35 @@ body {
 /* ==============================================================================
    SUÍTE DE ANIMAÇÕES VISUAIS & EFEITOS DINÂMICOS GLOBAIS (AGILLEX 2026)
    ============================================================================== */
+
+/* Alternância de Seções Estilo AllLogic Online */
+.site-section-dark {
+  background-color: #0A1F44;
+  color: #FFFFFF;
+}
+
+.site-section-light {
+  background-color: #FFFFFF;
+  color: #0A1F44;
+}
+
+.site-section-surface {
+  background-color: #F4F6FA;
+  color: #0A1F44;
+}
+
+.site-card-light {
+  background: #FFFFFF !important;
+  border: 1px solid #DDE3EE !important;
+  box-shadow: 0 4px 18px rgba(10, 31, 68, 0.06) !important;
+  color: #0A1F44 !important;
+}
+
+.site-card-light:hover {
+  border-color: #1F6FFF !important;
+  box-shadow: 0 8px 25px rgba(31, 111, 255, 0.12) !important;
+}
+
 
 /* Brilho pulsante suave em badges */
 @keyframes neon-glow-pulse {

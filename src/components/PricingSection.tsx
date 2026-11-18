@@ -465,30 +465,57 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
       : gedPlans;
 
   return (
-    <section id="planos" style={{ padding: 'clamp(40px, 6vw, 70px) 24px', position: 'relative' }}>
+    <section
+      id="planos"
+      className="site-section-light"
+      style={{
+        padding: 'clamp(50px, 7vw, 90px) 24px',
+        position: 'relative',
+        backgroundColor: '#FFFFFF',
+        color: '#0A1F44',
+      }}
+    >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <ScrollReveal direction="down" distance={40}>
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div className="cyber-badge" style={{ marginBottom: '14px' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                backgroundColor: '#EFF6FF',
+                border: '1px solid #BFDBFE',
+                color: '#1D4ED8',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                marginBottom: '14px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+              }}
+            >
               <span>Tabela Oficial de Preços AllLogic Online</span>
             </div>
             <h2
               style={{
-                fontSize: 'clamp(2rem, 3.8vw, 3rem)',
-                fontWeight: 800,
+                fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
+                fontWeight: 900,
                 letterSpacing: '-0.02em',
                 marginBottom: '16px',
+                color: '#0A1F44',
               }}
             >
               Planos Oficiais.{' '}
-              <span className="gradient-text-glow">Sem pegadinhas ou custos ocultos.</span>
+              <span style={{ color: '#1F6FFF' }}>Sem pegadinhas ou custos ocultos.</span>
             </h2>
             <p
               style={{
-                color: '#94A3B8',
-                fontSize: '1.05rem',
+                color: '#4A5568',
+                fontSize: '1.1rem',
                 maxWidth: '750px',
                 margin: '0 auto 28px',
+                lineHeight: 1.6,
               }}
             >
               Acesso a 100% dos recursos em todos os planos. Escolha contratar o módulo avulso ou a
@@ -514,17 +541,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                   padding: '10px 18px',
                   borderRadius: '12px',
                   backgroundColor:
-                    activeCategory === 'combo' ? 'rgba(0, 245, 212, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                    activeCategory === 'combo' ? '#EFF6FF' : '#F8FAFC',
                   border:
-                    activeCategory === 'combo' ? '1px solid #00F5D4' : '1px solid rgba(255, 255, 255, 0.1)',
-                  color: activeCategory === 'combo' ? '#fff' : '#94A3B8',
+                    activeCategory === 'combo' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                  color: activeCategory === 'combo' ? '#1D4ED8' : '#475569',
                   fontWeight: activeCategory === 'combo' ? 700 : 500,
                   fontSize: '0.88rem',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
                 }}
               >
-                <LayoutDashboard size={16} color={activeCategory === 'combo' ? '#00F5D4' : '#64748B'} />
+                <LayoutDashboard size={16} color={activeCategory === 'combo' ? '#1F6FFF' : '#64748B'} />
                 Combo Agillex Hub
               </button>
 
@@ -537,17 +564,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                   padding: '10px 18px',
                   borderRadius: '12px',
                   backgroundColor:
-                    activeCategory === 'agenda' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                    activeCategory === 'agenda' ? '#EFF6FF' : '#F8FAFC',
                   border:
-                    activeCategory === 'agenda' ? '1px solid #38BDF8' : '1px solid rgba(255, 255, 255, 0.1)',
-                  color: activeCategory === 'agenda' ? '#fff' : '#94A3B8',
+                    activeCategory === 'agenda' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                  color: activeCategory === 'agenda' ? '#1D4ED8' : '#475569',
                   fontWeight: activeCategory === 'agenda' ? 700 : 500,
                   fontSize: '0.88rem',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
                 }}
               >
-                <Calendar size={16} color={activeCategory === 'agenda' ? '#38BDF8' : '#64748B'} />
+                <Calendar size={16} color={activeCategory === 'agenda' ? '#1F6FFF' : '#64748B'} />
                 Agillex Agenda
               </button>
 
@@ -560,17 +587,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 padding: '10px 18px',
                 borderRadius: '12px',
                 backgroundColor:
-                  activeCategory === 'atende' ? 'rgba(139, 92, 246, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                  activeCategory === 'atende' ? '#EFF6FF' : '#F8FAFC',
                 border:
-                  activeCategory === 'atende' ? '1px solid #8B5CF6' : '1px solid rgba(255, 255, 255, 0.1)',
-                color: activeCategory === 'atende' ? '#fff' : '#94A3B8',
+                  activeCategory === 'atende' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                color: activeCategory === 'atende' ? '#1D4ED8' : '#475569',
                 fontWeight: activeCategory === 'atende' ? 700 : 500,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
             >
-              <Bot size={16} color={activeCategory === 'atende' ? '#8B5CF6' : '#64748B'} />
+              <Bot size={16} color={activeCategory === 'atende' ? '#1F6FFF' : '#64748B'} />
               Agilex Atende
             </button>
 
@@ -583,17 +610,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 padding: '10px 18px',
                 borderRadius: '12px',
                 backgroundColor:
-                  activeCategory === 'cobranca' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                  activeCategory === 'cobranca' ? '#EFF6FF' : '#F8FAFC',
                 border:
-                  activeCategory === 'cobranca' ? '1px solid #10B981' : '1px solid rgba(255, 255, 255, 0.1)',
-                color: activeCategory === 'cobranca' ? '#fff' : '#94A3B8',
+                  activeCategory === 'cobranca' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                color: activeCategory === 'cobranca' ? '#1D4ED8' : '#475569',
                 fontWeight: activeCategory === 'cobranca' ? 700 : 500,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
             >
-              <CreditCard size={16} color={activeCategory === 'cobranca' ? '#10B981' : '#64748B'} />
+              <CreditCard size={16} color={activeCategory === 'cobranca' ? '#1F6FFF' : '#64748B'} />
               Agillex Cobrança
             </button>
 
@@ -606,17 +633,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 padding: '10px 18px',
                 borderRadius: '12px',
                 backgroundColor:
-                  activeCategory === 'reputacao' ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                  activeCategory === 'reputacao' ? '#EFF6FF' : '#F8FAFC',
                 border:
-                  activeCategory === 'reputacao' ? '1px solid #F59E0B' : '1px solid rgba(255, 255, 255, 0.1)',
-                color: activeCategory === 'reputacao' ? '#fff' : '#94A3B8',
+                  activeCategory === 'reputacao' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                color: activeCategory === 'reputacao' ? '#1D4ED8' : '#475569',
                 fontWeight: activeCategory === 'reputacao' ? 700 : 500,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
             >
-              <Star size={16} color={activeCategory === 'reputacao' ? '#F59E0B' : '#64748B'} />
+              <Star size={16} color={activeCategory === 'reputacao' ? '#1F6FFF' : '#64748B'} />
               Agillex Reputação
             </button>
 
@@ -629,17 +656,17 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 padding: '10px 18px',
                 borderRadius: '12px',
                 backgroundColor:
-                  activeCategory === 'ged' ? 'rgba(236, 72, 153, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                  activeCategory === 'ged' ? '#EFF6FF' : '#F8FAFC',
                 border:
-                  activeCategory === 'ged' ? '1px solid #EC4899' : '1px solid rgba(255, 255, 255, 0.1)',
-                color: activeCategory === 'ged' ? '#fff' : '#94A3B8',
+                  activeCategory === 'ged' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                color: activeCategory === 'ged' ? '#1D4ED8' : '#475569',
                 fontWeight: activeCategory === 'ged' ? 700 : 500,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
             >
-              <FileText size={16} color={activeCategory === 'ged' ? '#EC4899' : '#64748B'} />
+              <FileText size={16} color={activeCategory === 'ged' ? '#1F6FFF' : '#64748B'} />
               Agillex GED
             </button>
           </div>
@@ -650,8 +677,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
               display: 'inline-flex',
               alignItems: 'center',
               padding: '4px',
-              backgroundColor: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: '#F1F5F9',
+              border: '1px solid #CBD5E1',
               borderRadius: '999px',
             }}
           >
@@ -662,8 +689,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 borderRadius: '999px',
                 fontSize: '0.875rem',
                 fontWeight: 600,
-                backgroundColor: billingCycle === 'monthly' ? '#00F5D4' : 'transparent',
-                color: billingCycle === 'monthly' ? '#060B18' : '#94A3B8',
+                backgroundColor: billingCycle === 'monthly' ? '#2563EB' : 'transparent',
+                color: billingCycle === 'monthly' ? '#FFFFFF' : '#475569',
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
@@ -678,8 +705,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 borderRadius: '999px',
                 fontSize: '0.875rem',
                 fontWeight: 600,
-                backgroundColor: billingCycle === 'yearly' ? '#00F5D4' : 'transparent',
-                color: billingCycle === 'yearly' ? '#060B18' : '#94A3B8',
+                backgroundColor: billingCycle === 'yearly' ? '#2563EB' : 'transparent',
+                color: billingCycle === 'yearly' ? '#FFFFFF' : '#475569',
                 border: 'none',
                 cursor: 'pointer',
                 display: 'flex',
@@ -694,8 +721,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                   fontSize: '0.7rem',
                   padding: '2px 8px',
                   borderRadius: '999px',
-                  backgroundColor: billingCycle === 'yearly' ? '#060B18' : 'rgba(0, 245, 212, 0.15)',
-                  color: billingCycle === 'yearly' ? '#00F5D4' : '#00F5D4',
+                  backgroundColor: billingCycle === 'yearly' ? '#FFFFFF' : '#EFF6FF',
+                  color: billingCycle === 'yearly' ? '#1D4ED8' : '#1D4ED8',
                   fontWeight: 700,
                 }}
               >
@@ -733,23 +760,21 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 style={{ display: 'flex', height: '100%' }}
               >
                 <div
-                  className={`cyber-card shine-hover card-hover-kinetic ${plan.popular ? 'border-beam-active' : ''}`}
+                  className={`shine-hover card-hover-kinetic ${plan.popular ? 'border-beam-active' : ''}`}
                   style={{
                     width: '100%',
                     padding: '36px 30px',
-                    borderRadius: '24px',
+                    borderRadius: '20px',
                     display: 'flex',
                     flexDirection: 'column',
                     position: 'relative',
                     border: plan.popular
-                      ? '1.5px solid rgba(0, 245, 212, 0.6)'
-                      : '1px solid rgba(255, 255, 255, 0.08)',
-                    background: plan.popular
-                      ? 'linear-gradient(180deg, rgba(0, 245, 212, 0.07) 0%, rgba(15, 23, 42, 0.7) 100%)'
-                      : 'rgba(15, 23, 42, 0.5)',
+                      ? '2px solid #1F6FFF'
+                      : '1px solid #CBD5E1',
+                    background: '#FFFFFF',
                     boxShadow: plan.popular
-                      ? '0 0 40px rgba(0, 245, 212, 0.18)'
-                      : 'none',
+                      ? '0 10px 30px rgba(31, 111, 255, 0.15)'
+                      : '0 4px 15px rgba(15, 23, 42, 0.05)',
                   }}
                 >
                   {plan.badge && (
@@ -761,16 +786,16 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                         left: '50%',
                       transform: 'translateX(-50%)',
                       background: plan.popular
-                        ? 'linear-gradient(135deg, #00F5D4, #1F6FFF)'
-                        : 'linear-gradient(135deg, #8B5CF6, #EC4899)',
-                      color: plan.popular ? '#060B18' : '#fff',
+                        ? 'linear-gradient(135deg, #1F6FFF, #00C49F)'
+                        : 'linear-gradient(135deg, #475569, #0F172A)',
+                      color: '#FFFFFF',
                       fontSize: '0.72rem',
                       fontWeight: 800,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
                       padding: '4px 14px',
                       borderRadius: '999px',
-                      boxShadow: '0 4px 14px rgba(0,0,0,0.4)',
+                      boxShadow: '0 4px 14px rgba(0,0,0,0.15)',
                     }}
                   >
                     {plan.badge}
@@ -778,13 +803,13 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 )}
 
                 <div style={{ marginBottom: '20px' }}>
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fff', marginBottom: '4px' }}>
+                  <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0F172A', marginBottom: '4px' }}>
                     {plan.name}
                   </h3>
-                  <div style={{ fontSize: '0.82rem', color: '#00F5D4', fontWeight: 600, marginBottom: '10px' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#1F6FFF', fontWeight: 700, marginBottom: '10px' }}>
                     {plan.target}
                   </div>
-                  <p style={{ color: '#94A3B8', fontSize: '0.88rem', lineHeight: 1.5, minHeight: '42px' }}>
+                  <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.5, minHeight: '42px' }}>
                     {plan.tagline}
                   </p>
                 </div>
@@ -793,15 +818,15 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                 <div
                   style={{
                     padding: '20px',
-                    borderRadius: '16px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    borderRadius: '14px',
+                    backgroundColor: '#F8FAFC',
+                    border: '1px solid #E2E8F0',
                     marginBottom: '24px',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
                     {!isCustom && (
-                      <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#94A3B8' }}>
+                      <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#64748B' }}>
                         R$
                       </span>
                     )}
@@ -809,14 +834,14 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                       style={{
                         fontSize: isCustom ? '2rem' : '2.75rem',
                         fontWeight: 900,
-                        color: '#fff',
+                        color: '#0F172A',
                         letterSpacing: '-0.02em',
                       }}
                     >
                       {price}
                     </span>
                     {!isCustom && (
-                      <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>
+                      <span style={{ fontSize: '0.82rem', color: '#64748B' }}>
                         {billingCycle === 'monthly' ? '/mês' : '/mês no anual'}
                       </span>
                     )}
@@ -908,13 +933,13 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
                           alignItems: 'flex-start',
                           gap: '10px',
                           fontSize: '0.85rem',
-                          color: '#CBD5E1',
+                          color: '#334155',
                           lineHeight: 1.45,
                         }}
                       >
                         <Check
                           size={16}
-                          color={plan.popular ? '#00F5D4' : '#38BDF8'}
+                          color={plan.popular ? '#1F6FFF' : '#059669'}
                           style={{ flexShrink: 0, marginTop: '2px' }}
                         />
                         <span>{feat}</span>
@@ -936,8 +961,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
               marginTop: '48px',
               padding: '24px',
               borderRadius: '16px',
-              backgroundColor: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
+              backgroundColor: '#F8FAFC',
+              border: '1px solid #CBD5E1',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -946,13 +971,13 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <ShieldCheck size={28} color="#00F5D4" />
+              <ShieldCheck size={28} color="#1F6FFF" />
               <div>
-                <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.95rem' }}>
+                <div style={{ fontWeight: 700, color: '#0F172A', fontSize: '0.95rem' }}>
                   Garantia de 14 Dias de Teste Grátis
                 </div>
-                <div style={{ color: '#94A3B8', fontSize: '0.82rem' }}>
-                  Sem necessidade de cadastrar cartão de crédito. Cancele quando quiser sem multas ou fidelidade.
+                <div style={{ fontSize: '0.82rem', color: '#64748B' }}>
+                  Sem fidelidade, sem pegadinhas e com cancelamento em 1 clique a qualquer momento.
                 </div>
               </div>
             </div>
