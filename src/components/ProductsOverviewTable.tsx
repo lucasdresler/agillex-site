@@ -268,22 +268,22 @@ export default function ProductsOverviewTable({
             >
               <thead>
                 <tr>
-                  <th style={{ padding: '16px 20px', color: '#64748B', fontWeight: 700, width: '240px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 20px', color: '#0A1F44', fontWeight: 800, width: '240px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Produto & Categoria
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '220px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#0A1F44', fontWeight: 800, minWidth: '220px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     O Que Resolve
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '250px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#0A1F44', fontWeight: 800, minWidth: '250px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Recursos em Destaque
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, minWidth: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#0A1F44', fontWeight: 800, minWidth: '180px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Para Quem É
                   </th>
-                  <th style={{ padding: '16px 16px', color: '#64748B', fontWeight: 700, width: '180px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 16px', color: '#0A1F44', fontWeight: 800, width: '180px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Contratação
                   </th>
-                  <th style={{ padding: '16px 20px', color: '#64748B', fontWeight: 700, width: '160px', textAlign: 'center', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '16px 20px', color: '#0A1F44', fontWeight: 800, width: '160px', textAlign: 'center', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Simulador
                   </th>
                 </tr>
@@ -306,12 +306,12 @@ export default function ProductsOverviewTable({
                               width: '44px',
                               height: '44px',
                               borderRadius: '12px',
-                              backgroundColor: prod.bgColor,
-                              border: `1px solid ${prod.borderColor}`,
+                              backgroundColor: '#EFF6FF',
+                              border: '1px solid #BFDBFE',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: prod.color,
+                              color: '#1F6FFF',
                               flexShrink: 0,
                               transition: 'transform 0.25s ease, filter 0.25s ease',
                             }}
@@ -322,14 +322,14 @@ export default function ProductsOverviewTable({
                             <div
                               style={{
                                 fontWeight: 800,
-                                fontSize: '1.05rem',
-                                color: '#fff',
+                                fontSize: '1.08rem',
+                                color: '#0A1F44',
                                 marginBottom: '2px',
                               }}
                             >
                               {prod.name}
                             </div>
-                            <div style={{ fontSize: '0.78rem', color: prod.color, fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.8rem', color: '#1F6FFF', fontWeight: 700 }}>
                               {prod.category}
                             </div>
                             <div
@@ -339,11 +339,11 @@ export default function ProductsOverviewTable({
                                 fontSize: '0.68rem',
                                 fontWeight: 700,
                                 letterSpacing: '0.04em',
-                                padding: '2px 8px',
+                                padding: '3px 8px',
                                 borderRadius: '4px',
-                                backgroundColor: prod.bgColor,
-                                color: prod.color,
-                                border: `1px solid ${prod.borderColor}`,
+                                backgroundColor: '#F1F5F9',
+                                color: '#334155',
+                                border: '1px solid #CBD5E1',
                               }}
                             >
                               {prod.badge}
@@ -353,18 +353,18 @@ export default function ProductsOverviewTable({
                       </td>
 
                       {/* COLUNA 2: O QUE RESOLVE */}
-                      <td style={{ padding: '22px 16px', verticalAlign: 'top', color: '#CBD5E1', lineHeight: 1.5 }}>
-                        <div style={{ fontWeight: 600, color: '#fff', marginBottom: '6px' }}>
+                      <td style={{ padding: '22px 16px', verticalAlign: 'top', lineHeight: 1.5 }}>
+                        <div style={{ fontWeight: 700, color: '#0F172A', marginBottom: '6px' }}>
                           {prod.solves}
                         </div>
-                        <div className="row-text-dim" style={{ fontSize: '0.82rem', color: '#94A3B8', transition: 'color 0.2s' }}>
+                        <div className="row-text-dim" style={{ fontSize: '0.84rem', color: '#475569', transition: 'color 0.2s' }}>
                           {prod.tagline}
                         </div>
                       </td>
 
                       {/* COLUNA 3: RECURSOS CHAVE */}
                       <td style={{ padding: '22px 16px', verticalAlign: 'top' }}>
-                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                           {prod.keyFeatures.map((feat, fIdx) => (
                             <li
                               key={fIdx}
@@ -372,16 +372,16 @@ export default function ProductsOverviewTable({
                                 display: 'flex',
                                 alignItems: 'flex-start',
                                 gap: '8px',
-                                fontSize: '0.82rem',
+                                fontSize: '0.84rem',
                                 lineHeight: 1.4,
                               }}
                             >
                               <CheckCircle2
-                                size={14}
-                                color={prod.color}
+                                size={15}
+                                color="#1F6FFF"
                                 style={{ flexShrink: 0, marginTop: '2px' }}
                               />
-                              <span className="row-text-dim" style={{ color: '#94A3B8', transition: 'color 0.2s' }}>
+                              <span className="row-text-dim" style={{ color: '#334155', fontWeight: 500, transition: 'color 0.2s' }}>
                                 {feat}
                               </span>
                             </li>
@@ -390,26 +390,26 @@ export default function ProductsOverviewTable({
                       </td>
 
                       {/* COLUNA 4: PÚBLICO */}
-                      <td style={{ padding: '22px 16px', verticalAlign: 'top', fontSize: '0.82rem', lineHeight: 1.5 }}>
-                        <span className="row-text-dim" style={{ color: '#94A3B8', fontWeight: 500, transition: 'color 0.2s' }}>
+                      <td style={{ padding: '22px 16px', verticalAlign: 'top', fontSize: '0.84rem', lineHeight: 1.5 }}>
+                        <span className="row-text-dim" style={{ color: '#334155', fontWeight: 500, transition: 'color 0.2s' }}>
                           {prod.audience}
                         </span>
                       </td>
 
                       {/* COLUNA 5: CONTRATAÇÃO & PREÇO */}
                       <td style={{ padding: '22px 16px', verticalAlign: 'top' }}>
-                        <div style={{ fontWeight: 700, color: '#00F5D4', fontSize: '0.95rem', marginBottom: '4px' }}>
+                        <div style={{ fontWeight: 800, color: '#0284C7', fontSize: '0.98rem', marginBottom: '4px' }}>
                           {prod.pricing}
                         </div>
-                        <div className="row-text-dim" style={{ fontSize: '0.75rem', color: '#64748B', lineHeight: 1.4, transition: 'color 0.2s' }}>
+                        <div className="row-text-dim" style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.4, fontWeight: 500, transition: 'color 0.2s' }}>
                           {prod.availability}
                         </div>
                         <div
                           style={{
                             marginTop: '6px',
-                            fontSize: '0.72rem',
-                            color: '#38BDF8',
-                            fontWeight: 600,
+                            fontSize: '0.75rem',
+                            color: '#059669',
+                            fontWeight: 700,
                           }}
                         >
                           ✓ {prod.trialDays}
@@ -458,12 +458,13 @@ export default function ProductsOverviewTable({
             return (
               <div
                 key={prod.id}
-                className="cyber-card"
+                className="site-card-light"
                 style={{
                   padding: '24px',
                   borderRadius: '20px',
-                  border: `1px solid ${prod.borderColor}`,
-                  backgroundColor: 'rgba(15, 23, 42, 0.7)',
+                  border: '1px solid #CBD5E1',
+                  backgroundColor: '#FFFFFF',
+                  boxShadow: '0 4px 15px rgba(10, 31, 68, 0.06)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
@@ -472,46 +473,47 @@ export default function ProductsOverviewTable({
                       width: '42px',
                       height: '42px',
                       borderRadius: '10px',
-                      backgroundColor: prod.bgColor,
-                      border: `1px solid ${prod.borderColor}`,
+                      backgroundColor: '#EFF6FF',
+                      border: '1px solid #BFDBFE',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: prod.color,
+                      color: '#1F6FFF',
                     }}
                   >
                     <Icon size={20} />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#fff' }}>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0A1F44' }}>
                       {prod.name}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: prod.color, fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.8rem', color: '#1F6FFF', fontWeight: 700 }}>
                       {prod.category}
                     </div>
                   </div>
                 </div>
 
-                <div style={{ fontSize: '0.9rem', color: '#E2E8F0', fontWeight: 600, marginBottom: '12px' }}>
+                <div style={{ fontSize: '0.9rem', color: '#0F172A', fontWeight: 700, marginBottom: '10px', lineHeight: 1.5 }}>
                   {prod.solves}
                 </div>
 
-                <div style={{ fontSize: '0.82rem', color: '#94A3B8', marginBottom: '16px' }}>
-                  <strong>Indicado para:</strong> {prod.audience}
+                <div style={{ fontSize: '0.84rem', color: '#334155', marginBottom: '16px', lineHeight: 1.5 }}>
+                  <strong style={{ color: '#0A1F44' }}>Indicado para:</strong> {prod.audience}
                 </div>
 
                 <div
                   style={{
-                    padding: '12px',
+                    padding: '12px 14px',
                     borderRadius: '12px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                    backgroundColor: '#F8FAFC',
+                    border: '1px solid #E2E8F0',
                     marginBottom: '16px',
                   }}
                 >
-                  <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#00F5D4' }}>
+                  <div style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0284C7', marginBottom: '2px' }}>
                     {prod.pricing}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 500 }}>
                     {prod.availability}
                   </div>
                 </div>
@@ -548,8 +550,8 @@ export default function ProductsOverviewTable({
               marginTop: '36px',
               padding: '24px 30px',
               borderRadius: '18px',
-              backgroundColor: 'rgba(31, 111, 255, 0.06)',
-              border: '1px solid rgba(31, 111, 255, 0.2)',
+              backgroundColor: '#EFF6FF',
+              border: '1px solid #BFDBFE',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -558,10 +560,10 @@ export default function ProductsOverviewTable({
             }}
           >
             <div>
-              <div style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 800, color: '#0A1F44', fontSize: '1.08rem', marginBottom: '4px' }}>
                 Dúvida sobre qual combinação faz mais sentido para o seu negócio?
               </div>
-              <div style={{ color: '#94A3B8', fontSize: '0.88rem' }}>
+              <div style={{ color: '#334155', fontSize: '0.88rem', lineHeight: 1.5 }}>
                 Comece agora com 14 dias gratuitos no módulo de sua escolha. Não pedimos cartão de crédito e você pode alterar ou migrar a qualquer momento.
               </div>
             </div>

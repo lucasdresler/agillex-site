@@ -358,4 +358,26 @@ body {
   }
 }
 
+/* ==============================================================================
+   Seções Claras — Padrão AllLogic Online com Alto Contraste
+   ============================================================================== */
+.site-section-light {
+  background-color: #FFFFFF !important;
+  color: #0A1F44 !important;
+}
+
+.site-section-light h1,
+.site-section-light h2,
+.site-section-light h3,
+.site-section-light h4 {
+  color: #0A1F44 !important;
+}
+
+.site-card-light {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 4px 18px rgba(10, 31, 68, 0.06) !important;
+  color: #0F172A !important;
+}
+
 
