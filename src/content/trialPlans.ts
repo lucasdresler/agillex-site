@@ -33,8 +33,9 @@ export const TRIAL_PRODUCTS: TrialProduct[] = [
     id: 'atende',
     label: 'Agilex Atende',
     plans: [
-      { id: 'starter', name: 'Atende Starter' },
+      { id: 'starter', name: 'Atende Start' },
       { id: 'pro', name: 'Atende Pro' },
+      { id: 'atende-combo', name: 'Atende Combo' },
     ],
   },
   {

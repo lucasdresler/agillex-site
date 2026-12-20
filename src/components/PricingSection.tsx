@@ -164,7 +164,7 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
 
   const atendePlans = [
     {
-      name: 'Atende Starter',
+      name: 'Atende Start',
       target: 'Autônomos e Pequenos Negócios',
       badge: 'ATÉ 500 CONVERSAS',
       badgeColor: '#38BDF8',
@@ -223,7 +223,7 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
       periodMonthly: '/mês no plano mensal',
       periodYearly: '/mês no plano anual (R$ 2.398,80/ano)',
       yearlySavings: 'Economize R$ 600 no plano anual',
-      checkoutUrl: 'https://hub.agillex.com.br/checkout?modulo=combo&plano=combo&trial=true',
+      checkoutUrl: 'https://hub.agillex.com.br/checkout?modulo=atendimento&plano=atende-combo&trial=true',
       features: [
         'Até 2.000 conversas/mês no WhatsApp Oficial',
         'Agillex Agenda Pro para até 5 profissionais',
