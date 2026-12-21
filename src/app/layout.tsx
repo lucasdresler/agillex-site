@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import AffiliateTracker from '@/components/AffiliateTracker';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function RootLayout({
         />
       </head>
       <body className="cyber-background min-h-screen text-slate-100 antialiased selection:bg-cyan-400 selection:text-slate-950">
+        <AffiliateTracker />
         {children}
       </body>
     </html>

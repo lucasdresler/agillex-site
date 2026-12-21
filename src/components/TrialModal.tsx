@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Sparkles, Check, ArrowRight, ShieldCheck, Loader2 } from 'lucide-react';
 import { TRIAL_PRODUCTS, TrialProductId } from '@/content/trialPlans';
+import { getStoredAffiliateReferral } from '@/lib/affiliate-tracking';
 
 interface TrialModalProps {
   isOpen: boolean;
@@ -75,6 +76,7 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
     setAccountExists(false);
 
     try {
+      const affiliate = getStoredAffiliateReferral();
       // Cadastro do teste grátis direto no Hub: sem cartão e sem etapa de pagamento
       const res = await fetch(`${HUB_URL}/api/checkout`, {
         method: 'POST',
@@ -86,6 +88,13 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
           companyName: company,
           planId: currentPlan.id,
           isTrial: true,
+          ...(affiliate
+            ? {
+                affiliateCode: affiliate.code,
+                affiliateClickedAt: affiliate.clickedAt || undefined,
+                affiliateClickProof: affiliate.clickProof || undefined,
+              }
+            : {}),
         }),
       });
       const data = await res.json().catch(() => ({}));
