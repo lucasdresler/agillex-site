@@ -85,7 +85,29 @@ export const AGILLEX_PRODUCTS = [
     ],
     audience: 'Negócios com equipe que querem centralizar vendas, agenda e atendimento',
     pricing: 'Combo Pro por R$ 249,90/mês (ou R$ 199,90 no anual)',
-    availability: 'Plataforma Completa com todos os módulos integrados',
+    availability: 'Plataforma Completa (Atende + Agenda + CRM + Cobrança)',
+    trialDays: '14 dias grátis',
+  },
+  {
+    id: 'destrava' as const,
+    name: 'Agillex Destrava',
+    category: 'Combo Captação & 5★ Google',
+    badge: 'COMBO LOCAL',
+    color: '#00F5D4',
+    bgColor: 'rgba(0, 245, 212, 0.12)',
+    borderColor: 'rgba(0, 245, 212, 0.3)',
+    icon: Zap,
+    tagline: 'Combo específico com Agilex Atende Pro + Agillex Agenda Pro + CRM Kanban + Agillex Reputação Pro.',
+    solves: 'Capta leads 24/7 no WhatsApp, agenda sem conflitos e acelera avaliações 5 estrelas no Google.',
+    keyFeatures: [
+      'Agrupa Agilex Atende Pro + Agillex Agenda Pro + CRM Kanban + Reputação Pro',
+      'Foco total em conversão local (sem módulo financeiro de cobrança)',
+      'Economia mensal de R$ 119,80 frente aos módulos avulsos',
+      'Checkout transparente Asaas com 14 dias grátis para testar',
+    ],
+    audience: 'Marmorarias, oficinas, clínicas, serviços sob medida e negócios locais',
+    pricing: 'Combo por R$ 249,90/mês (ou R$ 199,90 no anual)',
+    availability: 'Combo Especializado (Atende + Agenda + CRM + Reputação)',
     trialDays: '14 dias grátis',
   },
   {
@@ -295,7 +317,13 @@ export default function ProductsOverviewTable({
                     <tr
                       key={prod.id}
                       className="product-table-row"
-                      onClick={() => onSelectProduct(prod.id)}
+                      onClick={() => {
+                        if (prod.id === 'destrava') {
+                          document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                          onSelectProduct(prod.id);
+                        }
+                      }}
                     >
                       {/* COLUNA 1: PRODUTO */}
                       <td style={{ padding: '22px 20px', verticalAlign: 'top' }}>
@@ -421,7 +449,11 @@ export default function ProductsOverviewTable({
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            onSelectProduct(prod.id);
+                            if (prod.id === 'destrava') {
+                              document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
+                            } else {
+                              onSelectProduct(prod.id);
+                            }
                           }}
                           className="cyber-button-secondary row-action-btn"
                           style={{
@@ -519,7 +551,13 @@ export default function ProductsOverviewTable({
                 </div>
 
                 <button
-                  onClick={() => onSelectProduct(prod.id)}
+                  onClick={() => {
+                    if (prod.id === 'destrava') {
+                      document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                      onSelectProduct(prod.id);
+                    }
+                  }}
                   className="cyber-button-primary"
                   style={{
                     width: '100%',

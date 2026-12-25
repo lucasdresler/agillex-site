@@ -24,7 +24,7 @@ interface PricingSectionProps {
 export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [activeCategory, setActiveCategory] = useState<
-    'combo' | 'agenda' | 'atende' | 'cobranca' | 'reputacao' | 'ged'
+    'combo' | 'destrava' | 'agenda' | 'atende' | 'cobranca' | 'reputacao' | 'ged'
   >('combo');
 
   // ==========================================
@@ -81,6 +81,33 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
         'Gerente de contas dedicado da AllLogic Online',
       ],
       cta: 'Falar com Consultor Corporativo',
+    },
+  ];
+
+  const destravaPlans = [
+    {
+      name: 'Combo Agillex Destrava',
+      target: 'Captação, Agenda & 5 Estrelas no Google',
+      badge: 'COMBO CONVERSÃO LOCAL',
+      badgeColor: '#00F5D4',
+      popular: true,
+      tagline:
+        'Unifica Agillex Atende Pro + Agillex Agenda Pro + CRM Kanban + Agillex Reputação Pro (de R$ 369,70/mês avulso por R$ 249,90/mês).',
+      priceMonthly: '249,90',
+      priceYearly: '199,90',
+      periodMonthly: '/mês no plano mensal',
+      periodYearly: '/mês no plano anual (R$ 2.398,80/ano)',
+      yearlySavings: 'Economize R$ 600 no plano anual',
+      checkoutUrl: 'https://hub.agillex.com.br/checkout?modulo=destrava&plano=destrava&trial=true',
+      features: [
+        'Agillex Atende Pro no WhatsApp Oficial 24/7 (até 2.000 conversas/mês, texto e áudio)',
+        'Agillex Agenda Pro para equipe de até 5 profissionais + Google Calendar em tempo real',
+        'Agillex CRM Kanban integrado para gestão visual dos leads',
+        'Agillex Reputação Pro (até 250 convites/mês + filtro protetor + respostas IA no Google)',
+        'Confirmações e lembretes automáticos via WhatsApp para reduzir faltas',
+        '14 dias de teste grátis — sem fidelidade no plano mensal',
+      ],
+      cta: 'Iniciar 14 Dias Grátis do Destrava',
     },
   ];
 
@@ -454,6 +481,8 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
   const currentPlans =
     activeCategory === 'combo'
       ? comboPlans
+      : activeCategory === 'destrava'
+      ? destravaPlans
       : activeCategory === 'agenda'
       ? agendaPlans
       : activeCategory === 'atende'
@@ -553,6 +582,29 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
               >
                 <LayoutDashboard size={16} color={activeCategory === 'combo' ? '#1F6FFF' : '#64748B'} />
                 Combo Agillex Hub
+              </button>
+
+              <button
+                onClick={() => setActiveCategory('destrava')}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 18px',
+                  borderRadius: '12px',
+                  backgroundColor:
+                    activeCategory === 'destrava' ? '#EFF6FF' : '#F8FAFC',
+                  border:
+                    activeCategory === 'destrava' ? '2px solid #1F6FFF' : '1px solid #CBD5E1',
+                  color: activeCategory === 'destrava' ? '#1D4ED8' : '#475569',
+                  fontWeight: activeCategory === 'destrava' ? 700 : 500,
+                  fontSize: '0.88rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                }}
+              >
+                <Sparkles size={16} color={activeCategory === 'destrava' ? '#1F6FFF' : '#64748B'} />
+                Combo Agillex Destrava
               </button>
 
               <button

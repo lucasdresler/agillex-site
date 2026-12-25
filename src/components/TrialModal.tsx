@@ -36,6 +36,7 @@ const labelStyle: React.CSSProperties = {
 export default function TrialModal({ isOpen, onClose, initialProduct, initialPlan }: TrialModalProps) {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
+  const [cpfCnpj, setCpfCnpj] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
   const [productId, setProductId] = useState<TrialProductId>('hub');
@@ -85,6 +86,7 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
           name,
           email,
           phone: whatsapp,
+          cpfCnpj,
           companyName: company,
           planId: currentPlan.id,
           isTrial: true,
@@ -140,6 +142,8 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
         style={{
           width: '100%',
           maxWidth: '520px',
+          maxHeight: '90vh',
+          overflowY: 'auto',
           backgroundColor: '#0A1128',
           border: '1px solid #00F5D4',
           borderRadius: '24px',
@@ -232,6 +236,19 @@ export default function TrialModal({ isOpen, onClose, initialProduct, initialPla
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Ex: Castro Serviços"
+                  style={fieldStyle}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="trial-cpf-cnpj" style={labelStyle}>CPF ou CNPJ *</label>
+                <input
+                  id="trial-cpf-cnpj"
+                  type="text"
+                  required
+                  value={cpfCnpj}
+                  onChange={(e) => setCpfCnpj(e.target.value)}
+                  placeholder="000.000.000-00 ou 00.000.000/0000-00"
                   style={fieldStyle}
                 />
               </div>

@@ -1,7 +1,7 @@
 // Produtos e variantes disponíveis para o teste grátis de 14 dias.
 // Os ids de plano correspondem aos planos cadastrados no Agillex Hub (SAAS_PLANS).
 
-export type TrialProductId = 'hub' | 'agenda' | 'atende' | 'cobranca' | 'reputacao' | 'ged';
+export type TrialProductId = 'hub' | 'destrava' | 'agenda' | 'atende' | 'cobranca' | 'reputacao' | 'ged';
 
 export interface TrialPlan {
   id: string;
@@ -19,6 +19,11 @@ export const TRIAL_PRODUCTS: TrialProduct[] = [
     id: 'hub',
     label: 'Agillex Hub (plataforma completa)',
     plans: [{ id: 'combo', name: 'Combo Agillex Hub Pro' }],
+  },
+  {
+    id: 'destrava',
+    label: 'Agillex Destrava (Combo: Atende + Agenda + Reputação)',
+    plans: [{ id: 'destrava', name: 'Combo Agillex Destrava' }],
   },
   {
     id: 'agenda',
@@ -70,6 +75,7 @@ export const TRIAL_PRODUCTS: TrialProduct[] = [
 // Módulos usados nas URLs do Hub -> produto do site
 const MODULE_TO_PRODUCT: Record<string, TrialProductId> = {
   combo: 'hub',
+  destrava: 'destrava',
   atendimento: 'atende',
   agenda: 'agenda',
   cobranca: 'cobranca',
