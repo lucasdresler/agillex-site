@@ -6,7 +6,7 @@ import { Bot, ChevronDown, Sparkles, ArrowRight, Menu, X, ShieldCheck } from 'lu
 
 interface NavbarProps {
   onOpenTrial: () => void;
-  onSelectProduct?: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+  onSelectProduct?: (productId: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
 }
 
 export default function Navbar({ onOpenTrial, onSelectProduct }: NavbarProps) {
@@ -24,6 +24,7 @@ export default function Navbar({ onOpenTrial, onSelectProduct }: NavbarProps) {
 
   const products = [
     { name: 'Agillex Hub', desc: 'Plataforma Unificada Multi-Tenant & CRM', id: 'hub', color: '#1F6FFF' },
+    { name: 'Agillex Destrava', desc: 'Combo WhatsApp IA + Agenda + Google 5★', id: 'destrava', color: '#06B6D4' },
     { name: 'Agilex Atende', desc: 'IA Humanizada no WhatsApp Oficial 24/7', id: 'atende', color: '#00F5D4' },
     { name: 'Agillex Agenda', desc: 'Agendamento Online & Google Calendar', id: 'agenda', color: '#38BDF8' },
     { name: 'Agillex Cobrança', desc: 'Régua Ativa Asaas & Pix Taxa R$ 1,99', id: 'cobranca', color: '#10B981' },
@@ -34,7 +35,7 @@ export default function Navbar({ onOpenTrial, onSelectProduct }: NavbarProps) {
   const scrollToSection = (id: string) => {
     setProductsOpen(false);
     setMobileMenuOpen(false);
-    if (['atende', 'hub', 'agenda', 'cobranca', 'reputacao', 'ged'].includes(id) && onSelectProduct) {
+    if (['atende', 'hub', 'destrava', 'agenda', 'cobranca', 'reputacao', 'ged'].includes(id) && onSelectProduct) {
       onSelectProduct(id as any);
       return;
     }

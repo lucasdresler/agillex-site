@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   keywords: [
     'Agillex',
     'Agillex Hub',
+    'Agillex Destrava',
     'Agilex Atende',
     'Agillex Agenda',
     'Agillex Cobrança',

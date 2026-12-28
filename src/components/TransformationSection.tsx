@@ -17,7 +17,7 @@ import {
 
 interface TransformationSectionProps {
   onOpenTrial: () => void;
-  onSelectProduct?: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+  onSelectProduct?: (productId: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
 }
 
 // Componente utilitário para animação direcional de entrada na rolagem da página

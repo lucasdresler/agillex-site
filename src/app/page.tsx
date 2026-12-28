@@ -19,12 +19,12 @@ import type { TrialProductId } from '@/content/trialPlans';
 export default function Home() {
   const [trialOpen, setTrialOpen] = useState(false);
   const [activeProductTab, setActiveProductTab] = useState<
-    'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'
+    'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'
   >('agenda');
 
   const [trialSelection, setTrialSelection] = useState<{ product?: TrialProductId; plan?: string }>({});
 
-  const validProducts = ['atende', 'hub', 'agenda', 'cobranca', 'reputacao', 'ged'] as const;
+  const validProducts = ['atende', 'hub', 'destrava', 'agenda', 'cobranca', 'reputacao', 'ged'] as const;
   type ProductTabId = (typeof validProducts)[number];
 
   // Rola deterministicamente com offset exato para a seção de demonstração do produto
@@ -97,7 +97,7 @@ export default function Home() {
   };
 
   const handleSelectProduct = (
-    productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'
+    productId: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'
   ) => {
     setActiveProductTab(productId);
     if (typeof window !== 'undefined') {

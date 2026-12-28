@@ -29,6 +29,7 @@ export const termosContent = {
       ],
       items: [
         "Agillex Hub: plataforma operacional central unificada com CRM Kanban em tempo real, pipeline de vendas, atendimento com IA e motor de checkout integrado;",
+        "Agillex Destrava: combo especializado de captação e conversão local que reúne Agilex Atende Pro (IA 24/7 no WhatsApp), Agillex Agenda Pro, CRM Kanban e Agillex Reputação Pro;",
         "Agillex Agenda: sistema de agendamento online 24/7 com link público exclusivo, sincronização bidirecional em tempo real com Google Calendar e lembretes automáticos no WhatsApp;",
         "Agilex Atende: atendente com Inteligência Artificial humanizada no WhatsApp Oficial (Meta Cloud API), compreensão de texto e áudio de voz, base de conhecimento RAG e transbordo humano em 1 clique;",
         "Agillex Cobrança: régua inteligente de notificações ativas no WhatsApp integrada ao Asaas, emissão de Pix Copia e Cola instantâneo com taxa fixa de apenas R$ 1,99 e recuperação de inadimplência;",

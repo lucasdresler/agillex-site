@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Bot, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
-  onSelectProduct?: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+  onSelectProduct?: (productId: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
 }
 
 export default function Footer({ onSelectProduct }: FooterProps = {}) {
@@ -99,6 +99,21 @@ export default function Footer({ onSelectProduct }: FooterProps = {}) {
                   style={{ color: '#94A3B8', textDecoration: 'none' }}
                 >
                   Agillex Hub (Painel SaaS)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#destrava"
+                  onClick={(e) => {
+                    if (onSelectProduct) {
+                      e.preventDefault();
+                      onSelectProduct('destrava');
+                    }
+                  }}
+                  className="footer-link"
+                  style={{ color: '#94A3B8', textDecoration: 'none' }}
+                >
+                  Agillex Destrava (Combo Local)
                 </a>
               </li>
               <li>

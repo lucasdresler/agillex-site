@@ -23,13 +23,14 @@ import {
   Copy,
   ThumbsUp,
   AlertTriangle,
-  FileCheck
+  FileCheck,
+  Zap,
 } from 'lucide-react';
 
 interface ProductNavigatorProps {
   onOpenTrial: () => void;
-  activeTab?: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged';
-  onTabChange?: (tab: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+  activeTab?: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged';
+  onTabChange?: (tab: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
 }
 
 export default function ProductNavigator({
@@ -37,10 +38,10 @@ export default function ProductNavigator({
   activeTab: controlledTab,
   onTabChange,
 }: ProductNavigatorProps) {
-  const [internalTab, setInternalTab] = useState<'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'>('agenda');
+  const [internalTab, setInternalTab] = useState<'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged'>('agenda');
 
   const activeTab = controlledTab ?? internalTab;
-  const setActiveTab = (tab: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => {
+  const setActiveTab = (tab: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => {
     if (onTabChange) {
       onTabChange(tab);
     } else {
@@ -130,6 +131,7 @@ export default function ProductNavigator({
   const tabs = [
     { id: 'atende', name: 'Agilex Atende', tag: 'WhatsApp IA 24/7', icon: Bot, color: '#00F5D4' },
     { id: 'hub', name: 'Agillex Hub', tag: 'Plataforma Unificada & CRM', icon: LayoutDashboard, color: '#1F6FFF' },
+    { id: 'destrava', name: 'Agillex Destrava', tag: 'Combo Captação & 5★', icon: Zap, color: '#06B6D4' },
     { id: 'agenda', name: 'Agillex Agenda', tag: 'Agendamento Online 24/7', icon: Calendar, color: '#38BDF8' },
     { id: 'cobranca', name: 'Agillex Cobrança', tag: 'Pix Asaas R$ 1,99', icon: CreditCard, color: '#10B981' },
     { id: 'reputacao', name: 'Agillex Reputação', tag: '5 Estrelas no Google', icon: Star, color: '#F59E0B' },
@@ -146,7 +148,7 @@ export default function ProductNavigator({
               <span>Ecossistema Modular Integrado</span>
             </div>
             <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
-              Seis Motores Inteligentes.{' '}
+              Ecossistema Completo.{' '}
               <span className="gradient-text-cyan">Uma Só Experiência.</span>
             </h2>
             <p style={{ color: '#94A3B8', fontSize: '1.05rem', maxWidth: '720px', margin: '0 auto' }}>
@@ -876,6 +878,104 @@ export default function ProductNavigator({
                   </div>
                   <div style={{ fontSize: '0.76rem', color: '#E2E8F0', fontStyle: 'italic' }}>
                     "Atenção, Dra. Camila! Seu Alvará Sanitário vence em 19 dias. Deseja que geremos a taxa de renovação e o checklist da vigilância sanitária agora?"
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* 7. ABA: AGILLEX DESTRAVA (COMBO CAPTAÇÃO & REPUTAÇÃO)          */}
+          {/* ============================================================== */}
+          {activeTab === 'destrava' && (
+            <div className="product-tab-grid">
+              <div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#06B6D4', fontSize: '0.82rem', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase' }}>
+                  <Zap size={18} /> Combo Captação, Agenda &amp; 5 Estrelas no Google
+                </div>
+                <h3 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#fff', marginBottom: '16px', lineHeight: 1.2 }}>
+                  Atenda 24/7 no WhatsApp, agende visitas e{' '}
+                  <span className="gradient-text-cyan">multiplique avaliações 5★.</span>
+                </h3>
+                <p style={{ color: '#94A3B8', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px' }}>
+                  O Combo Agillex Destrava une os motores ideais para negócios locais e prestação de serviços que captam pedidos pelo WhatsApp: Agilex Atende Pro (IA por texto e áudio), Agillex Agenda Pro (até 5 profissionais no Google Calendar), CRM Kanban e Agillex Reputação Pro em uma assinatura única.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
+                  {[
+                    'Agilex Atende Pro 24/7 no WhatsApp (até 2.000 conversas/mês com áudio e RAG)',
+                    'Agillex Agenda Pro para até 5 profissionais sincronizado ao Google Calendar',
+                    'Funil CRM Kanban em tempo real para organizar orçamentos e negociações',
+                    'Agillex Reputação Pro com filtro protetor e direcionamento ao Google Maps',
+                    'Economia real de R$ 119,80/mês frente à contratação avulsa dos módulos',
+                  ].map((item, idx) => (
+                    <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ padding: '3px', borderRadius: '50%', backgroundColor: 'rgba(6, 182, 212, 0.2)', color: '#06B6D4', marginTop: '2px' }}>
+                        <Check size={14} />
+                      </div>
+                      <span style={{ fontSize: '0.88rem', color: '#E2E8F0' }}>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                  <button onClick={onOpenTrial} className="btn-primary-neon" style={{ padding: '12px 24px' }}>
+                    <Sparkles size={16} /> Testar Agillex Destrava Grátis
+                  </button>
+                  <a
+                    href="https://hub.agillex.com.br/checkout?modulo=destrava&plano=destrava&trial=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary-cyber"
+                    style={{ padding: '12px 20px' }}
+                  >
+                    <ExternalLink size={16} /> Iniciar 14 Dias no Checkout
+                  </a>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: '#0B1628',
+                  border: '1px solid rgba(6, 182, 212, 0.3)',
+                  borderRadius: '20px',
+                  padding: '24px',
+                  boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#06B6D4', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Zap size={18} /> Arquitetura do Combo Agillex Destrava
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+                  {[
+                    { title: '1. Captação Imediata (Atende Pro)', desc: 'Responde orçamentos e dúvidas 24/7 no WhatsApp por texto e áudio.' },
+                    { title: '2. Organização & Agenda (Agenda Pro + CRM)', desc: 'Reserva visitas técnicas e atendimentos sincronizados ao Google Calendar.' },
+                    { title: '3. Prova Social Contínua (Reputação Pro)', desc: 'Solicita avaliações pós-serviço e filtra críticas antes do Google Maps.' },
+                  ].map((step) => (
+                    <div
+                      key={step.title}
+                      style={{
+                        backgroundColor: 'rgba(255,255,255,0.04)',
+                        borderRadius: '12px',
+                        padding: '12px 14px',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#fff', marginBottom: '4px' }}>{step.title}</div>
+                      <div style={{ fontSize: '0.76rem', color: '#94A3B8' }}>{step.desc}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ backgroundColor: 'rgba(6, 182, 212, 0.1)', border: '1px solid rgba(6, 182, 212, 0.3)', borderRadius: '12px', padding: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#22D3EE', textTransform: 'uppercase' }}>Combo Completo</div>
+                    <div style={{ fontSize: '0.78rem', color: '#CBD5E1' }}>14 dias grátis sem cartão</div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>R$ 249,90<span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#94A3B8' }}>/mês</span></div>
+                    <div style={{ fontSize: '0.72rem', color: '#34D399', fontWeight: 600 }}>ou R$ 199,90/mês no anual</div>
                   </div>
                 </div>
               </div>

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 interface ProductsOverviewTableProps {
-  onSelectProduct: (productId: 'atende' | 'hub' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
+  onSelectProduct: (productId: 'atende' | 'hub' | 'destrava' | 'agenda' | 'cobranca' | 'reputacao' | 'ged') => void;
   onOpenTrial: () => void;
 }
 
@@ -317,13 +317,7 @@ export default function ProductsOverviewTable({
                     <tr
                       key={prod.id}
                       className="product-table-row"
-                      onClick={() => {
-                        if (prod.id === 'destrava') {
-                          document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
-                        } else {
-                          onSelectProduct(prod.id);
-                        }
-                      }}
+                      onClick={() => onSelectProduct(prod.id)}
                     >
                       {/* COLUNA 1: PRODUTO */}
                       <td style={{ padding: '22px 20px', verticalAlign: 'top' }}>
@@ -551,13 +545,7 @@ export default function ProductsOverviewTable({
                 </div>
 
                 <button
-                  onClick={() => {
-                    if (prod.id === 'destrava') {
-                      document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                      onSelectProduct(prod.id);
-                    }
-                  }}
+                  onClick={() => onSelectProduct(prod.id)}
                   className="cyber-button-primary"
                   style={{
                     width: '100%',
