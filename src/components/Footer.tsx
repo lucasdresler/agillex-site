@@ -98,7 +98,7 @@ export default function Footer({ onSelectProduct }: FooterProps = {}) {
                   className="footer-link"
                   style={{ color: '#94A3B8', textDecoration: 'none' }}
                 >
-                  Agillex Hub (Painel SaaS)
+                  Agillex Hub Pro (Combo)
                 </a>
               </li>
               <li>
