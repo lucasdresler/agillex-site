@@ -12,7 +12,7 @@ export const privacidadeContent = {
   title: "Política de Privacidade",
   description:
     "Esta Política de Privacidade descreve de forma transparente como a Família Agillex e a AllLogic Online tratam dados pessoais em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018), abrangendo este portal (agillex.com.br), canais de atendimento, formulários de demonstração e as plataformas em nuvem da Família Agillex.",
-  updatedAt: "Novembro de 2026",
+  updatedAt: "Janeiro de 2027",
 
   sections: [
     {
@@ -67,7 +67,20 @@ export const privacidadeContent = {
       ],
     },
     {
-      title: "6. Política de Cookies e Tecnologias de Rastreamento",
+      title: "6. Integração com Google Calendar e Política de Dados do Google",
+      paragraphs: [
+        "Quando o usuário contratante opta por conectar sua conta Google no módulo Agillex Agenda / Agillex Hub por meio de autorização OAuth 2.0, o sistema solicita estritamente as permissões necessárias para sincronização bidirecional de agenda (`https://www.googleapis.com/auth/calendar.events` e `https://www.googleapis.com/auth/userinfo.email`).",
+        "O acesso e o uso das informações recebidas das APIs do Google pela Família Agillex e pela AllLogic Online seguem rigorosamente a Google API Services User Data Policy, incluindo integralmente os requisitos de Uso Limitado (Limited Use):",
+      ],
+      items: [
+        "Finalidade estrita: criar, atualizar e cancelar na agenda do usuário os eventos correspondentes aos agendamentos feitos no Agillex Agenda, além de consultar compromissos existentes exclusivamente para evitar conflitos de horários e duplicidades;",
+        "Proibição de uso secundário: nenhum dado obtido via Google Calendar é vendido, alugado, cedido a corretores de dados, usado para publicidade segmentada ou empregado no treinamento de modelos gerais de inteligência artificial;",
+        "Armazenamento seguro e isolamento: os tokens OAuth são armazenados de forma criptografada e isolados por organização (multi-tenant), acessíveis apenas aos processos de sincronização autorizados;",
+        "Controle e revogação pelo usuário: o titular pode desconectar a integração a qualquer momento clicando em Desconectar dentro do painel Agillex Agenda ou revogando o acesso diretamente nas permissões de segurança da sua Conta Google.",
+      ],
+    },
+    {
+      title: "7. Política de Cookies e Tecnologias de Rastreamento",
       paragraphs: [
         "Utilizamos cookies exclusivamente com propósitos técnicos legítimos:",
         "Cookies Estritamente Necessários: indispensáveis para a navegação segura, balanceamento de carga e prevenção contra ataques maliciosos via Cloudflare, além de registrar sua escolha de privacidade no armazenamento local do navegador (localStorage).",
@@ -75,7 +88,7 @@ export const privacidadeContent = {
       ],
     },
     {
-      title: "7. Compartilhamento de Dados com Parceiros de Infraestrutura",
+      title: "8. Compartilhamento de Dados com Parceiros de Infraestrutura",
       paragraphs: [
         "A Família Agillex e a AllLogic Online não comercializam, não alugam e não compartilham dados pessoais com corretores de dados ou agências de publicidade.",
         "O compartilhamento ocorre estritamente com provedores de infraestrutura técnica essencial para viabilizar as operações digitais:",
@@ -88,14 +101,14 @@ export const privacidadeContent = {
       ],
     },
     {
-      title: "8. Armazenamento, Segurança e Retenção",
+      title: "9. Armazenamento, Segurança e Retenção",
       paragraphs: [
         "Adotamos rigorosas medidas técnicas e organizacionais de proteção: tráfego 100% criptografado com TLS/HTTPS, bancos de dados isolados por tenant, controle estrito de privilégios de acesso e rotinas automatizadas de backup seguro.",
         "Os dados são conservados pelo período necessário para cumprir as finalidades do atendimento ou pelos prazos estipulados pela legislação aplicável (como o Marco Civil da Internet e a legislação fiscal brasileira).",
       ],
     },
     {
-      title: "9. Seus Direitos como Titular de Dados (Art. 18 da LGPD)",
+      title: "10. Seus Direitos como Titular de Dados (Art. 18 da LGPD)",
       paragraphs: [
         "Em conformidade com o Artigo 18 da LGPD, você pode exercer a qualquer momento os direitos de:",
       ],
@@ -109,7 +122,7 @@ export const privacidadeContent = {
       ],
     },
     {
-      title: "10. Disposições Finais e Foro",
+      title: "11. Disposições Finais e Foro",
       paragraphs: [
         "Esta Política é regida pelas leis da República Federativa do Brasil, em especial a Lei nº 13.709/2018 (LGPD) e o Marco Civil da Internet (Lei nº 12.965/2014), elegendo-se o Foro da Comarca da Capital do Estado de São Paulo para dirimir eventuais controvérsias.",
         "Esta Política poderá ser atualizada periodicamente para refletir evoluções regulatórias ou tecnológicas. A versão mais recente estará sempre publicada nesta página com a respectiva data de vigência.",
