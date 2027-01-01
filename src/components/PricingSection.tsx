@@ -467,7 +467,7 @@ export default function PricingSection({ onOpenTrial }: PricingSectionProps) {
       yearlySavings: 'Economize R$ 359,80 no plano anual',
       checkoutUrl: 'https://hub.agillex.com.br/checkout?modulo=ged&plano=ged-escala&trial=true',
       features: [
-        'Até 300 GB de armazenamento seguro criptografado',
+        'Até 500 GB de armazenamento seguro criptografado',
         'Processamento em lote de centenas de PDFs com IA',
         'Alertas corporativos multicanal (WhatsApp e E-mail)',
         'Integração via API com sistemas de gestão e ERPs',
